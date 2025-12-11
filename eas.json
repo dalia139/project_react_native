@@ -1,0 +1,25 @@
+{
+  "cli": {
+    "version": ">= 3.0.0"
+  },
+  "build": {
+    "production": {
+      "env": {
+        "EAS_ENABLE_NPM_CI": "0",
+        "EAS_BUILD_SKIP_CACHE": "1"
+      }
+    },
+    "preview": {
+      "env": {
+        "EAS_ENABLE_NPM_CI": "0",
+        "EAS_BUILD_SKIP_CACHE": "1"
+      }
+    },
+    "development": {
+      "env": {
+        "EAS_ENABLE_NPM_CI": "0",
+        "EAS_BUILD_SKIP_CACHE": "1"
+      }
+    }
+  }
+}
