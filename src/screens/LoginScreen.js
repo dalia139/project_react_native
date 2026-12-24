@@ -41,6 +41,20 @@ export default function LoginScreen({ navigation }) {
     }
   };
 
+  // Visitor entry: sign in to the shared demo account so the catalogue is visible
+  // without registering.
+  const signInDemo = async () => {
+    setLoading(true);
+    setErr("");
+    try {
+      await signInWithEmailAndPassword(auth, "demo.viewer.2026@example.com", "Demo12345!");
+    } catch (e) {
+      setErr(e?.message || "Demo login failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <View style={{ flex: 1, padding: 16, justifyContent: "center" }}>
       <Text variant="headlineMedium" style={{ marginBottom: 16 }}>Welcome back</Text>
@@ -91,6 +105,16 @@ export default function LoginScreen({ navigation }) {
 
       <Button mode="contained" onPress={handleSubmit(signIn)} loading={loading} disabled={loading}>
         Login
+      </Button>
+
+      <Button
+        mode="outlined"
+        onPress={signInDemo}
+        loading={loading}
+        disabled={loading}
+        style={{ marginTop: 8 }}
+      >
+        Explore the demo
       </Button>
 
       <Button mode="text" onPress={() => navigation.navigate("Register")} style={{ marginTop: 8 }}>
