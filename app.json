@@ -33,6 +33,9 @@
       "eas": {
         "projectId": "3ccda0b0-36b0-4986-b069-20113e3bb7b4"
       }
+    },
+    "experiments": {
+      "baseUrl": "/project_react_native/"
     }
   }
 }
